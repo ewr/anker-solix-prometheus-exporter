@@ -1,0 +1,11 @@
+services:
+  anker-exporter:
+    build: .
+    # Or use a prebuilt image once you publish one:
+    # image: ghcr.io/ewr/anker-solix-prometheus-exporter:latest
+    container_name: anker-exporter
+    restart: unless-stopped
+    ports:
+      - "9091:9091"
+    env_file:
+      - .env
